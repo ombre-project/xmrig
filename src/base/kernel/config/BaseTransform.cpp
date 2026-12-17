@@ -81,20 +81,20 @@ void xmrig::BaseTransform::finalize(rapidjson::Document &doc)
     using namespace rapidjson;
     auto &allocator = doc.GetAllocator();
 
-    if (m_algorithm.isValid() && doc.HasMember(Pools::kPools)) {
+    if (!m_algorithm.isNull() && doc.HasMember(Pools::kPools)) {
         auto &pools = doc[Pools::kPools];
         for (Value &pool : pools.GetArray()) {
             if (!pool.HasMember(Pool::kAlgo)) {
-                pool.AddMember(StringRef(Pool::kAlgo), m_algorithm.toJSON(), allocator);
+                pool.AddMember(StringRef(Pool::kAlgo), m_algorithm.toJSON(doc), allocator);
             }
         }
     }
 
-    if (m_coin.isValid() && doc.HasMember(Pools::kPools)) {
+    if (!m_coin.isNull() && doc.HasMember(Pools::kPools)) {
         auto &pools = doc[Pools::kPools];
         for (Value &pool : pools.GetArray()) {
             if (!pool.HasMember(Pool::kCoin)) {
-                pool.AddMember(StringRef(Pool::kCoin), m_coin.toJSON(), allocator);
+                pool.AddMember(StringRef(Pool::kCoin), m_coin.toJSON(doc), allocator);
             }
         }
     }

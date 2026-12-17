@@ -41,8 +41,8 @@ static inline const std::string &usage()
 
     u += "Usage: " APP_ID " [OPTIONS]\n\nNetwork:\n";
     u += "  -o, --url=URL                 URL of mining server\n";
-    u += "  -a, --algo=ALGO               mining algorithm https://xmrig.com/docs/algorithms\n";
-    u += "      --coin=COIN               specify coin instead of algorithm\n";
+    u += "  -a, --algo=ALGO               mining algorithm, only rx/ombre (the default)\n";
+    u += "      --coin=COIN               coin, only ombre (the default)\n";
     u += "  -u, --user=USERNAME           username for mining server\n";
     u += "  -p, --pass=PASSWORD           password for mining server\n";
     u += "  -O, --userpass=U:P            username:password pair for mining server\n";
@@ -72,8 +72,8 @@ static inline const std::string &usage()
     u += "  -r, --retries=N               number of times to retry before switch to backup server (default: 5)\n";
     u += "  -R, --retry-pause=N           time to pause between retries (default: 5)\n";
     u += "      --user-agent              set custom user-agent string for pool\n";
-    u += "      --donate-level=N          donate level, default 1%% (1 minute in 100 minutes)\n";
-    u += "      --donate-over-proxy=N     control donate over xmrig-proxy feature\n";
+    u += "      --donate-level=N          ignored: " APP_NAME " has no developer donation\n";
+    u += "      --donate-over-proxy=N     ignored: " APP_NAME " has no developer donation\n";
 
     u += "\nCPU backend:\n";
 

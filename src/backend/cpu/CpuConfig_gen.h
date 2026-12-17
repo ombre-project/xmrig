@@ -107,28 +107,8 @@ size_t inline generate<Algorithm::CN_FEMTO>(Threads<CpuThreads>& threads, uint32
 template<>
 size_t inline generate<Algorithm::RANDOM_X>(Threads<CpuThreads> &threads, uint32_t limit)
 {
-    size_t count = 0;
-    auto cpuInfo = Cpu::info();
-    auto wow     = cpuInfo->threads(Algorithm::RX_WOW, limit);
-
-    if (!threads.isExist(Algorithm::RX_ARQ)) {
-        auto arq = cpuInfo->threads(Algorithm::RX_ARQ, limit);
-        if (arq == wow) {
-            threads.setAlias(Algorithm::RX_ARQ, Algorithm::kRX_WOW);
-            ++count;
-        }
-        else {
-            count += threads.move(Algorithm::kRX_ARQ, std::move(arq));
-        }
-    }
-
-    if (!threads.isExist(Algorithm::RX_WOW)) {
-        count += threads.move(Algorithm::kRX_WOW, std::move(wow));
-    }
-
-    count += generate(Algorithm::kRX, threads, Algorithm::RX_0, limit);
-
-    return count;
+    // ombre-xmrig: one profile, "rx", sized for rx/ombre (2 MB scratchpad, as rx/0).
+    return generate(Algorithm::kRX, threads, Algorithm::RX_OMBRE, limit);
 }
 #endif
 

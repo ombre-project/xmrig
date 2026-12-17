@@ -8,10 +8,10 @@
 #ifndef XMRIG_VERSION_H
 #define XMRIG_VERSION_H
 
-#define APP_ID        "xmrig"
-#define APP_NAME      "XMRig"
-#define APP_DESC      "XMRig miner"
-#define APP_VERSION   "6.27.0"
+#define APP_ID        "ombre-xmrig"
+#define APP_NAME      "ombre-xmrig"
+#define APP_DESC      "ombre-xmrig, the XMRig miner for Ombre only"
+#define APP_VERSION   "6.27.0-ombre.1"
 #define APP_DOMAIN    "xmrig.com"
 #define APP_SITE      "www.xmrig.com"
 #define APP_COPYRIGHT "Copyright (C) 2016-2026 xmrig.com"

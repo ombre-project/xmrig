@@ -25,11 +25,18 @@
 
 #include "base/net/stratum/Pools.h"
 #include "3rdparty/rapidjson/document.h"
+#include "base/io/json/Json.h"
 #include "base/io/log/Log.h"
+#include "base/io/log/Tags.h"
 #include "base/kernel/interfaces/IJsonReader.h"
 #include "base/net/stratum/strategies/FailoverStrategy.h"
 #include "base/net/stratum/strategies/SinglePoolStrategy.h"
 #include "donate.h"
+#include "version.h"
+
+
+#include <set>
+#include <string>
 
 
 #ifdef XMRIG_FEATURE_BENCHMARK
@@ -45,6 +52,39 @@ const char *Pools::kDonateOverProxy = "donate-over-proxy";
 const char *Pools::kPools           = "pools";
 const char *Pools::kRetries         = "retries";
 const char *Pools::kRetryPause      = "retry-pause";
+
+
+// ombre-xmrig mines only Ombre: a pool whose "coin" or "algo" names anything else is not used.
+// The config can be read up to four times at start, so each refusal is reported once.
+static bool isOmbrePool(const rapidjson::Value &value)
+{
+    static std::set<std::string> reported;
+
+    const char *coin = Json::getString(value, Pool::kCoin);
+    const char *algo = Json::getString(value, Pool::kAlgo);
+    const char *key  = nullptr;
+    const char *name = nullptr;
+
+    if (coin && *coin && !Coin(coin).isValid()) {
+        key  = Pool::kCoin;
+        name = coin;
+    }
+    else if (algo && *algo && !Algorithm(algo).isValid()) {
+        key  = Pool::kAlgo;
+        name = algo;
+    }
+    else {
+        return true;
+    }
+
+    const char *url = Json::getString(value, Pool::kUrl, "");
+    if (reported.insert(std::string(url) + '\n' + key + '\n' + name).second) {
+        LOG_ERR("%s " RED("pool ") RED_BOLD("%s") RED(" is not used: ") RED_BOLD("\"%s\": \"%s\"") RED(" is not Ombre, and " APP_NAME " mines only Ombre (coin \"ombre\", algo \"rx/ombre\")"),
+                Tags::config(), url, key, name);
+    }
+
+    return false;
+}
 
 
 } // namespace xmrig
@@ -153,7 +193,7 @@ void xmrig::Pools::load(const IJsonReader &reader)
         }
 
         Pool pool(value);
-        if (pool.isValid()) {
+        if (pool.isValid() && isOmbrePool(value)) {
             m_data.push_back(std::move(pool));
         }
     }
@@ -215,11 +255,9 @@ void xmrig::Pools::toJSON(rapidjson::Value &out, rapidjson::Document &doc) const
 }
 
 
-void xmrig::Pools::setDonateLevel(int level)
+void xmrig::Pools::setDonateLevel(int)
 {
-    if (level >= kMinimumDonateLevel && level <= 99) {
-        m_donateLevel = level;
-    }
+    // ombre-xmrig has no developer donation: the level stays 0 whatever the config says.
 }
 
 

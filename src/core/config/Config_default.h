@@ -65,35 +65,16 @@ R"===(
         "yield": true,
         "max-threads-hint": 100,
         "asm": true,
-        "argon2-impl": null,
-        "cn/0": false,
-        "cn-lite/0": false
+        "argon2-impl": null
     },
-    "opencl": {
-        "enabled": false,
-        "cache": true,
-        "loader": null,
-        "platform": "AMD",
-        "adl": true,
-        "cn/0": false,
-        "cn-lite/0": false
-    },
-    "cuda": {
-        "enabled": false,
-        "loader": null,
-        "nvml": true,
-        "cn/0": false,
-        "cn-lite/0": false
-    },
-    "donate-level": 1,
-    "donate-over-proxy": 1,
+    "donate-level": 0,
     "log-file": null,
     "pools": [
         {
-            "algo": null,
-            "coin": null,
-            "url": "donate.v2.xmrig.com:3333",
-            "user": "YOUR_WALLET_ADDRESS",
+            "algo": "rx/ombre",
+            "coin": "ombre",
+            "url": "127.0.0.1:19744",
+            "user": "YOUR_OMBRE_ADDRESS",
             "pass": "x",
             "rig-id": null,
             "nicehash": false,
@@ -101,7 +82,7 @@ R"===(
             "enabled": true,
             "tls": false,
             "tls-fingerprint": null,
-            "daemon": false,
+            "daemon": true,
             "socks5": null,
             "self-select": null,
             "submit-to-origin": false

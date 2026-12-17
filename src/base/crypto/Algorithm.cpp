@@ -83,6 +83,7 @@ const char *Algorithm::kRX_ARQ          = "rx/arq";
 const char *Algorithm::kRX_GRAFT        = "rx/graft";
 const char *Algorithm::kRX_SFX          = "rx/sfx";
 const char *Algorithm::kRX_YADA         = "rx/yada";
+const char *Algorithm::kRX_OMBRE        = "rx/ombre";
 #endif
 
 #ifdef XMRIG_ALGO_ARGON2
@@ -108,62 +109,12 @@ const char* Algorithm::kGHOSTRIDER_RTM  = "ghostrider";
 #define ALGO_ALIAS_AUTO(ALGO)   { Algorithm::k##ALGO, Algorithm::ALGO }
 
 
+// ombre-xmrig mines only Ombre. With the coin table in Coin.cpp, these two tables are the only
+// way a name or a number from a config file, the command line, a pool or a daemon becomes an
+// algorithm, so they list only rx/ombre: every other algorithm is refused as unknown.
 static const std::map<uint32_t, const char *> kAlgorithmNames = {
-    ALGO_NAME(CN_0),
-    ALGO_NAME(CN_1),
-    ALGO_NAME(CN_2),
-    ALGO_NAME(CN_R),
-    ALGO_NAME(CN_FAST),
-    ALGO_NAME(CN_HALF),
-    ALGO_NAME(CN_XAO),
-    ALGO_NAME(CN_RTO),
-    ALGO_NAME(CN_RWZ),
-    ALGO_NAME(CN_ZLS),
-    ALGO_NAME(CN_DOUBLE),
-    ALGO_NAME(CN_CCX),
-
-#   ifdef XMRIG_ALGO_CN_LITE
-    ALGO_NAME(CN_LITE_0),
-    ALGO_NAME(CN_LITE_1),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_HEAVY
-    ALGO_NAME(CN_HEAVY_0),
-    ALGO_NAME(CN_HEAVY_TUBE),
-    ALGO_NAME(CN_HEAVY_XHV),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_PICO
-    ALGO_NAME(CN_PICO_0),
-    ALGO_NAME(CN_PICO_TLO),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_FEMTO
-    ALGO_NAME(CN_UPX2),
-#   endif
-
 #   ifdef XMRIG_ALGO_RANDOMX
-    ALGO_NAME(RX_0),
-    ALGO_NAME(RX_V2),
-    ALGO_NAME(RX_WOW),
-    ALGO_NAME(RX_ARQ),
-    ALGO_NAME(RX_GRAFT),
-    ALGO_NAME(RX_SFX),
-    ALGO_NAME(RX_YADA),
-#   endif
-
-#   ifdef XMRIG_ALGO_ARGON2
-    ALGO_NAME(AR2_CHUKWA),
-    ALGO_NAME(AR2_CHUKWA_V2),
-    ALGO_NAME(AR2_WRKZ),
-#   endif
-
-#   ifdef XMRIG_ALGO_KAWPOW
-    ALGO_NAME(KAWPOW_RVN),
-#   endif
-
-#   ifdef XMRIG_ALGO_GHOSTRIDER
-    ALGO_NAME(GHOSTRIDER_RTM),
+    ALGO_NAME(RX_OMBRE),
 #   endif
 };
 
@@ -175,113 +126,8 @@ struct aliasCompare
 
 
 static const std::map<const char *, Algorithm::Id, aliasCompare> kAlgorithmAliases = {
-    ALGO_ALIAS_AUTO(CN_0),          ALGO_ALIAS(CN_0,            "cryptonight/0"),
-                                    ALGO_ALIAS(CN_0,            "cryptonight"),
-                                    ALGO_ALIAS(CN_0,            "cn"),
-    ALGO_ALIAS_AUTO(CN_1),          ALGO_ALIAS(CN_1,            "cryptonight/1"),
-                                    ALGO_ALIAS(CN_1,            "cryptonight-monerov7"),
-                                    ALGO_ALIAS(CN_1,            "cryptonight_v7"),
-    ALGO_ALIAS_AUTO(CN_2),          ALGO_ALIAS(CN_2,            "cryptonight/2"),
-                                    ALGO_ALIAS(CN_2,            "cryptonight-monerov8"),
-                                    ALGO_ALIAS(CN_2,            "cryptonight_v8"),
-    ALGO_ALIAS_AUTO(CN_FAST),       ALGO_ALIAS(CN_FAST,         "cryptonight/fast"),
-                                    ALGO_ALIAS(CN_FAST,         "cryptonight/msr"),
-                                    ALGO_ALIAS(CN_FAST,         "cn/msr"),
-    ALGO_ALIAS_AUTO(CN_R),          ALGO_ALIAS(CN_R,            "cryptonight/r"),
-                                    ALGO_ALIAS(CN_R,            "cryptonight_r"),
-    ALGO_ALIAS_AUTO(CN_XAO),        ALGO_ALIAS(CN_XAO,          "cryptonight/xao"),
-                                    ALGO_ALIAS(CN_XAO,          "cryptonight_alloy"),
-    ALGO_ALIAS_AUTO(CN_HALF),       ALGO_ALIAS(CN_HALF,         "cryptonight/half"),
-    ALGO_ALIAS_AUTO(CN_RTO),        ALGO_ALIAS(CN_RTO,          "cryptonight/rto"),
-    ALGO_ALIAS_AUTO(CN_RWZ),        ALGO_ALIAS(CN_RWZ,          "cryptonight/rwz"),
-    ALGO_ALIAS_AUTO(CN_ZLS),        ALGO_ALIAS(CN_ZLS,          "cryptonight/zls"),
-    ALGO_ALIAS_AUTO(CN_DOUBLE),     ALGO_ALIAS(CN_DOUBLE,       "cryptonight/double"),
-    ALGO_ALIAS_AUTO(CN_CCX),        ALGO_ALIAS(CN_CCX,          "cryptonight/ccx"),
-                                    ALGO_ALIAS(CN_CCX,          "cryptonight/conceal"),
-                                    ALGO_ALIAS(CN_CCX,          "cn/conceal"),
-
-#   ifdef XMRIG_ALGO_CN_LITE
-    ALGO_ALIAS_AUTO(CN_LITE_0),     ALGO_ALIAS(CN_LITE_0,       "cryptonight-lite/0"),
-                                    ALGO_ALIAS(CN_LITE_0,       "cryptonight-lite"),
-                                    ALGO_ALIAS(CN_LITE_0,       "cryptonight-light"),
-                                    ALGO_ALIAS(CN_LITE_0,       "cn-lite"),
-                                    ALGO_ALIAS(CN_LITE_0,       "cn-light"),
-                                    ALGO_ALIAS(CN_LITE_0,       "cryptonight_lite"),
-    ALGO_ALIAS_AUTO(CN_LITE_1),     ALGO_ALIAS(CN_LITE_1,       "cryptonight-lite/1"),
-                                    ALGO_ALIAS(CN_LITE_1,       "cryptonight-aeonv7"),
-                                    ALGO_ALIAS(CN_LITE_1,       "cryptonight_lite_v7"),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_HEAVY
-    ALGO_ALIAS_AUTO(CN_HEAVY_0),    ALGO_ALIAS(CN_HEAVY_0,      "cryptonight-heavy/0"),
-                                    ALGO_ALIAS(CN_HEAVY_0,      "cryptonight-heavy"),
-                                    ALGO_ALIAS(CN_HEAVY_0,      "cn-heavy"),
-                                    ALGO_ALIAS(CN_HEAVY_0,      "cryptonight_heavy"),
-    ALGO_ALIAS_AUTO(CN_HEAVY_XHV),  ALGO_ALIAS(CN_HEAVY_XHV,    "cryptonight-heavy/xhv"),
-                                    ALGO_ALIAS(CN_HEAVY_XHV,    "cryptonight_haven"),
-    ALGO_ALIAS_AUTO(CN_HEAVY_TUBE), ALGO_ALIAS(CN_HEAVY_TUBE,   "cryptonight-heavy/tube"),
-                                    ALGO_ALIAS(CN_HEAVY_TUBE,   "cryptonight-bittube2"),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_PICO
-    ALGO_ALIAS_AUTO(CN_PICO_0),     ALGO_ALIAS(CN_PICO_0,       "cryptonight-pico"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cn-pico/0"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cryptonight-pico/trtl"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cn-pico/trtl"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cryptonight-turtle"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cn-trtl"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cryptonight-ultralite"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cn-ultralite"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cryptonight_turtle"),
-                                    ALGO_ALIAS(CN_PICO_0,       "cn_turtle"),
-    ALGO_ALIAS_AUTO(CN_PICO_TLO),   ALGO_ALIAS(CN_PICO_TLO,     "cryptonight-pico/tlo"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cryptonight/ultra"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cn/ultra"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cryptonight-talleo"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cn-talleo"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cryptonight_talleo"),
-                                    ALGO_ALIAS(CN_PICO_TLO,     "cn_talleo"),
-#   endif
-
-#   ifdef XMRIG_ALGO_CN_FEMTO
-    ALGO_ALIAS_AUTO(CN_UPX2),       ALGO_ALIAS(CN_UPX2,         "cryptonight/upx2"),
-                                    ALGO_ALIAS(CN_UPX2,         "cn-extremelite/upx2"),
-                                    ALGO_ALIAS(CN_UPX2,         "cryptonight-upx/2"),
-#   endif
-
 #   ifdef XMRIG_ALGO_RANDOMX
-    ALGO_ALIAS_AUTO(RX_0),          ALGO_ALIAS(RX_0,            "randomx/0"),
-                                    ALGO_ALIAS(RX_0,            "randomx/test"),
-                                    ALGO_ALIAS(RX_0,            "rx/test"),
-                                    ALGO_ALIAS(RX_0,            "randomx"),
-                                    ALGO_ALIAS(RX_0,            "rx"),
-    ALGO_ALIAS_AUTO(RX_V2),         ALGO_ALIAS(RX_V2,           "randomx/v2"),
-                                    ALGO_ALIAS(RX_V2,           "rx/v2"),
-    ALGO_ALIAS_AUTO(RX_WOW),        ALGO_ALIAS(RX_WOW,          "randomx/wow"),
-                                    ALGO_ALIAS(RX_WOW,          "randomwow"),
-    ALGO_ALIAS_AUTO(RX_ARQ),        ALGO_ALIAS(RX_ARQ,          "randomx/arq"),
-                                    ALGO_ALIAS(RX_ARQ,          "randomarq"),
-    ALGO_ALIAS_AUTO(RX_GRAFT),      ALGO_ALIAS(RX_GRAFT,        "randomx/graft"),
-                                    ALGO_ALIAS(RX_GRAFT,        "randomgraft"),
-    ALGO_ALIAS_AUTO(RX_SFX),        ALGO_ALIAS(RX_SFX,          "randomx/sfx"),
-                                    ALGO_ALIAS(RX_SFX,          "randomsfx"),
-    ALGO_ALIAS_AUTO(RX_YADA),       ALGO_ALIAS(RX_YADA,         "randomx/yada"),
-                                    ALGO_ALIAS(RX_YADA,         "randomyada"),
-#   endif
-
-#   ifdef XMRIG_ALGO_ARGON2
-    ALGO_ALIAS_AUTO(AR2_CHUKWA),    ALGO_ALIAS(AR2_CHUKWA,      "chukwa"),
-    ALGO_ALIAS_AUTO(AR2_CHUKWA_V2), ALGO_ALIAS(AR2_CHUKWA,      "chukwav2"),
-    ALGO_ALIAS_AUTO(AR2_WRKZ),      ALGO_ALIAS(AR2_WRKZ,        "argon2/wrkz"),
-#   endif
-
-#   ifdef XMRIG_ALGO_KAWPOW
-    ALGO_ALIAS_AUTO(KAWPOW_RVN),    ALGO_ALIAS(KAWPOW_RVN,      "kawpow/rvn"),
-#   endif
-
-#   ifdef XMRIG_ALGO_GHOSTRIDER
-    ALGO_ALIAS_AUTO(GHOSTRIDER_RTM), ALGO_ALIAS(GHOSTRIDER_RTM, "ghostrider/rtm"),
-                                     ALGO_ALIAS(GHOSTRIDER_RTM, "gr"),
+    ALGO_ALIAS_AUTO(RX_OMBRE),      ALGO_ALIAS(RX_OMBRE,        "randomx/ombre"),
 #   endif
 };
 
@@ -349,15 +195,7 @@ size_t xmrig::Algorithm::count()
 std::vector<xmrig::Algorithm> xmrig::Algorithm::all(const std::function<bool(const Algorithm &algo)> &filter)
 {
     static const std::vector<Id> order = {
-        CN_0, CN_1, CN_2, CN_R, CN_FAST, CN_HALF, CN_XAO, CN_RTO, CN_RWZ, CN_ZLS, CN_DOUBLE, CN_CCX,
-        CN_LITE_0, CN_LITE_1,
-        CN_HEAVY_0, CN_HEAVY_TUBE, CN_HEAVY_XHV,
-        CN_PICO_0, CN_PICO_TLO,
-        CN_UPX2,
-        RX_0, RX_V2, RX_WOW, RX_ARQ, RX_GRAFT, RX_SFX, RX_YADA,
-        AR2_CHUKWA, AR2_CHUKWA_V2, AR2_WRKZ,
-        KAWPOW_RVN,
-        GHOSTRIDER_RTM
+        RX_OMBRE
     };
 
     Algorithms out;

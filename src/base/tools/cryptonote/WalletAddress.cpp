@@ -207,60 +207,20 @@ rapidjson::Value xmrig::WalletAddress::toAPI(rapidjson::Document &doc) const
 const xmrig::WalletAddress::TagInfo &xmrig::WalletAddress::tagInfo(uint64_t tag)
 {
     static TagInfo dummy = { Coin::INVALID, MAINNET, PUBLIC, 0, 0 };
+    // ombre-xmrig mines only Ombre, so only Ombre's address prefixes are known
+    // (src/cryptonote_config.h of Ombre: CRYPTONOTE_PUBLIC_*_BASE58_PREFIX, RPC and ZMQ ports).
     static const std::map<uint64_t, TagInfo> tags = {
-        { 0x12,     { Coin::MONERO,     MAINNET,    PUBLIC,         18081,  18082 } },
-        { 0x13,     { Coin::MONERO,     MAINNET,    INTEGRATED,     18081,  18082 } },
-        { 0x2a,     { Coin::MONERO,     MAINNET,    SUBADDRESS,     18081,  18082 } },
+        { 7,        { Coin::OMBRE,      MAINNET,    PUBLIC,         19744,  19745 } },
+        { 8,        { Coin::OMBRE,      MAINNET,    INTEGRATED,     19744,  19745 } },
+        { 13,       { Coin::OMBRE,      MAINNET,    SUBADDRESS,     19744,  19745 } },
 
-        { 0x35,     { Coin::MONERO,     TESTNET,    PUBLIC,         28081,  28082 } },
-        { 0x36,     { Coin::MONERO,     TESTNET,    INTEGRATED,     28081,  28082 } },
-        { 0x3f,     { Coin::MONERO,     TESTNET,    SUBADDRESS,     28081,  28082 } },
+        { 85,       { Coin::OMBRE,      TESTNET,    PUBLIC,         29744,  29745 } },
+        { 86,       { Coin::OMBRE,      TESTNET,    INTEGRATED,     29744,  29745 } },
+        { 91,       { Coin::OMBRE,      TESTNET,    SUBADDRESS,     29744,  29745 } },
 
-        { 0x18,     { Coin::MONERO,     STAGENET,   PUBLIC,         38081,  38082 } },
-        { 0x19,     { Coin::MONERO,     STAGENET,   INTEGRATED,     38081,  38082 } },
-        { 0x24,     { Coin::MONERO,     STAGENET,   SUBADDRESS,     38081,  38082 } },
-
-        { 0x2bb39a, { Coin::SUMO,       MAINNET,    PUBLIC,         19734,  19735 } },
-        { 0x29339a, { Coin::SUMO,       MAINNET,    INTEGRATED,     19734,  19735 } },
-        { 0x8319a,  { Coin::SUMO,       MAINNET,    SUBADDRESS,     19734,  19735 } },
-
-        { 0x37751a, { Coin::SUMO,       TESTNET,    PUBLIC,         29734,  29735 } },
-        { 0x34f51a, { Coin::SUMO,       TESTNET,    INTEGRATED,     29734,  29735 } },
-        { 0x1d351a, { Coin::SUMO,       TESTNET,    SUBADDRESS,     29734,  29735 } },
-
-        { 0x2cca,   { Coin::ARQMA,      MAINNET,    PUBLIC,         19994,  19995 } },
-        { 0x116bc7, { Coin::ARQMA,      MAINNET,    INTEGRATED,     19994,  19995 } },
-        { 0x6847,   { Coin::ARQMA,      MAINNET,    SUBADDRESS,     19994,  19995 } },
-
-        { 0x53ca,   { Coin::ARQMA,      TESTNET,    PUBLIC,         29994,  29995 } },
-        { 0x504a,   { Coin::ARQMA,      TESTNET,    INTEGRATED,     29994,  29995 } },
-        { 0x524a,   { Coin::ARQMA,      TESTNET,    SUBADDRESS,     29994,  29995 } },
-
-        { 0x39ca,   { Coin::ARQMA,      STAGENET,   PUBLIC,         39994,  39995 } },
-        { 0x1742ca, { Coin::ARQMA,      STAGENET,   INTEGRATED,     39994,  39995 } },
-        { 0x1d84ca, { Coin::ARQMA,      STAGENET,   SUBADDRESS,     39994,  39995 } },
-
-        { 0x1032,   { Coin::WOWNERO,    MAINNET,    PUBLIC,         34568,  34569 } },
-        { 0x1a9a,   { Coin::WOWNERO,    MAINNET,    INTEGRATED,     34568,  34569 } },
-        { 0x2fb0,   { Coin::WOWNERO,    MAINNET,    SUBADDRESS,     34568,  34569 } },
-
-        { 0x5a,     { Coin::GRAFT,      MAINNET,    PUBLIC,         18981,  18982 } },
-        { 0x5b,     { Coin::GRAFT,      MAINNET,    INTEGRATED,     18981,  18982 } },
-        { 0x66,     { Coin::GRAFT,      MAINNET,    SUBADDRESS,     18981,  18982 } },
-
-        { 0x54,     { Coin::GRAFT,      TESTNET,    PUBLIC,         28881,  28882 } },
-        { 0x55,     { Coin::GRAFT,      TESTNET,    INTEGRATED,     28881,  28882 } },
-        { 0x70,     { Coin::GRAFT,      TESTNET,    SUBADDRESS,     28881,  28882 } },
-
-        { 0x424200,     { Coin::TOWNFORGE,     MAINNET,    PUBLIC,         18881,  18882 } },
-        { 0x424201,     { Coin::TOWNFORGE,     MAINNET,    SUBADDRESS,     18881,  18882 } },
-
-        { 0x424210,     { Coin::TOWNFORGE,     TESTNET,    PUBLIC,         28881,  28882 } },
-        { 0x424211,     { Coin::TOWNFORGE,     TESTNET,    SUBADDRESS,     28881,  28882 } },
-
-        { 0x424220,     { Coin::TOWNFORGE,     STAGENET,   PUBLIC,         38881,  38882 } },
-        { 0x424221,     { Coin::TOWNFORGE,     STAGENET,   SUBADDRESS,     38881,  38882 } },
-
+        { 109,      { Coin::OMBRE,      STAGENET,   PUBLIC,         39744,  39745 } },
+        { 110,      { Coin::OMBRE,      STAGENET,   INTEGRATED,     39744,  39745 } },
+        { 115,      { Coin::OMBRE,      STAGENET,   SUBADDRESS,     39744,  39745 } },
     };
 
     const auto it = tags.find(tag);

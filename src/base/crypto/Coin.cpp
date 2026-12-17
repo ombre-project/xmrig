@@ -55,6 +55,7 @@ static const CoinInfo coinInfo[] = {
     { Algorithm::RX_0,            "ZEPH",     "Zephyr",       120,    1000000000000,  BLUE_BG_BOLD(   WHITE_BOLD_S " zephyr  ") },
     { Algorithm::RX_0,            "Townforge","Townforge",    30,     100000000,      MAGENTA_BG_BOLD(WHITE_BOLD_S " townforge ") },
     { Algorithm::RX_YADA,         "YDA",      "YadaCoin",     120,    100000000,      BLUE_BG_BOLD(   WHITE_BOLD_S " yada    ") },
+    { Algorithm::RX_OMBRE,        "OMB",      "Ombre",        60,     1000000000,     MAGENTA_BG_BOLD(WHITE_BOLD_S " ombre   ") },
 };
 
 
@@ -129,10 +130,9 @@ xmrig::Coin::Id xmrig::Coin::parse(const char *name)
         return INVALID;
     }
 
-    for (uint32_t i = 1; i < MAX; ++i) {
-        if (strcasecmp(name, coinInfo[i].code) == 0 || strcasecmp(name, coinInfo[i].name) == 0) {
-            return static_cast<Id>(i);
-        }
+    // ombre-xmrig mines only Ombre: no other coin can be chosen by name.
+    if (strcasecmp(name, coinInfo[OMBRE].code) == 0 || strcasecmp(name, coinInfo[OMBRE].name) == 0) {
+        return OMBRE;
     }
 
     return INVALID;

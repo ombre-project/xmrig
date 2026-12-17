@@ -120,6 +120,13 @@ RandomX_ConfigurationYada::RandomX_ConfigurationYada()
 	ArgonIterations = 4;
 }
 
+// Ombre: RandomX v1 (Monero's rx/0) with only the Argon2 salt changed,
+// as in external/randomx/src/configuration.h of Ombre's source tree.
+RandomX_ConfigurationOmbre::RandomX_ConfigurationOmbre()
+{
+	ArgonSalt = "OmbreRX1";
+}
+
 RandomX_ConfigurationBase::RandomX_ConfigurationBase()
 	: ArgonIterations(3)
 	, ArgonLanes(1)
@@ -388,6 +395,7 @@ RandomX_ConfigurationArqma RandomX_ArqmaConfig;
 RandomX_ConfigurationGraft RandomX_GraftConfig;
 RandomX_ConfigurationSafex RandomX_SafexConfig;
 RandomX_ConfigurationYada RandomX_YadaConfig;
+RandomX_ConfigurationOmbre RandomX_OmbreConfig;
 
 alignas(64) RandomX_ConfigurationBase RandomX_CurrentConfig;
 

@@ -1,6 +1,10 @@
 # CMake options
 **Recent version of this document: https://xmrig.com/docs/miner/cmake-options**
 
+**ombre-xmrig:** the algorithm options (`WITH_CN_LITE`, `WITH_CN_HEAVY`, `WITH_CN_PICO`, `WITH_CN_FEMTO`,
+`WITH_RANDOMX`, `WITH_KAWPOW`, `WITH_GHOSTRIDER`), the GPU backends (`WITH_OPENCL`, `WITH_CUDA`) and
+`WITH_BENCHMARK` are fixed in `CMakeLists.txt`: only RandomX, on the CPU, is built, and `-D` options cannot change it.
+
 ## Algorithms
 
 * **`-DWITH_CN_LITE=OFF`** disable all CryptoNight-Lite algorithms (`cn-lite/0`, `cn-lite/1`).

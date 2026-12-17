@@ -1,3 +1,10 @@
+# ombre-xmrig v6.27.0-ombre.1
+- XMRig v6.27.0 made to mine only Ombre: one algorithm, `rx/ombre` (RandomX v1 with the Argon2 salt `OmbreRX1`), and one coin, `ombre`.
+- A pool that names another coin or algorithm is not used; a pool job for another algorithm is refused; solo mining takes only Ombre addresses.
+- No developer donation: the donation code is removed, and `donate-level` is ignored.
+- Only RandomX on the CPU is built: no OpenCL, CUDA, benchmark, or other algorithm families.
+- The program is `ombre-xmrig`; checks against a private Ombre testnet are in `tests/ombre/`.
+
 # v6.27.0
 - [#3805](https://github.com/xmrig/xmrig/pull/3805) ARM64 JIT: optimized Group E register conversion.
 - [#3807](https://github.com/xmrig/xmrig/pull/3807) Updated FCMP++ block template layout.

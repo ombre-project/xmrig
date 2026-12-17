@@ -47,7 +47,9 @@ public:
 
     static inline Algorithm::Id id(Algorithm::Id algorithm)
     {
-        if (algorithm == Algorithm::RX_SFX) {
+        // The GPU kernels know rx/0; rx/sfx and rx/ombre differ from it only in the Argon2 salt,
+        // which is used on the CPU when the dataset is made.
+        if (algorithm == Algorithm::RX_SFX || algorithm == Algorithm::RX_OMBRE) {
             return Algorithm::RX_0;
         }
 

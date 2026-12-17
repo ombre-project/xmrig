@@ -55,7 +55,7 @@ xmrig::App::~App()
 int xmrig::App::exec()
 {
     if (!m_controller->isReady()) {
-        LOG_EMERG("no valid configuration found, try https://xmrig.com/wizard");
+        LOG_EMERG("no valid configuration found: " APP_NAME " needs an Ombre pool or an ombred daemon, see config.json and README.md");
 
         return 2;
     }

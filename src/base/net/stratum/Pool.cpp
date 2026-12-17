@@ -131,6 +131,13 @@ xmrig::Pool::Pool(const rapidjson::Value &object) :
     m_jobTimeout     = Json::getUint64(object, kDaemonJobTimeout, kDefaultJobTimeout);
     m_algorithm      = Json::getString(object, kAlgo);
     m_coin           = Json::getString(object, kCoin);
+
+    // ombre-xmrig mines only Ombre, so a pool that names no coin is an Ombre pool.
+    // Pools::load() refuses a pool that names another coin or algorithm.
+    if (!m_coin.isValid()) {
+        m_coin = Coin::OMBRE;
+    }
+
     m_daemon         = Json::getString(object, kSelfSelect);
     m_proxy          = Json::getValue(object, kSOCKS5);
     m_zmqPort        = Json::getInt(object, kDaemonZMQPort, m_zmqPort);

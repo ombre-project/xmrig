@@ -2,6 +2,8 @@
 
 # CPU backend
 
+**ombre-xmrig** mines only `rx/ombre`, which uses the `rx` profile unless a profile named `rx/ombre` exists.
+
 All CPU related settings contains in one `cpu` object in config file, CPU backend allow specify multiple profiles and allow switch between them without restrictions by pool request or config change. Default auto-configuration create reasonable minimum of profiles which cover all supported algorithms.
 
 ### Example

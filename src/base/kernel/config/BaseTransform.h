@@ -23,6 +23,7 @@
 #include "3rdparty/rapidjson/document.h"
 #include "base/crypto/Coin.h"
 #include "base/kernel/interfaces/IConfigTransform.h"
+#include "base/tools/String.h"
 
 
 struct option;
@@ -91,8 +92,10 @@ protected:
     }
 
 protected:
-    Algorithm m_algorithm;
-    Coin m_coin;
+    // ombre-xmrig: --algo and --coin given before any --url, kept as typed; finalize() puts them into
+    // the pools, where Pools::load() refuses anything that is not Ombre, whatever the order of the options.
+    String m_algorithm;
+    String m_coin;
 
 
 private:

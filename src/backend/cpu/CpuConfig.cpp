@@ -169,16 +169,8 @@ void xmrig::CpuConfig::generate()
         return;
     }
 
-    size_t count = 0;
-
-    count += xmrig::generate<Algorithm::CN>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::CN_LITE>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::CN_HEAVY>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::CN_PICO>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::CN_FEMTO>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::RANDOM_X>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::ARGON2>(m_threads, m_limit);
-    count += xmrig::generate<Algorithm::GHOSTRIDER>(m_threads, m_limit);
+    // ombre-xmrig mines only rx/ombre, so only the RandomX profile is made.
+    const size_t count = xmrig::generate<Algorithm::RANDOM_X>(m_threads, m_limit);
 
     m_shouldSave |= count > 0;
 }

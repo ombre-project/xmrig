@@ -1,16 +1,15 @@
-:: Example batch file for mining Monero solo
+:: Example batch file for mining Ombre solo
 ::
 :: Format:
-::	xmrig.exe -o <node address>:<node port> -a rx/0 -u <wallet address> --daemon
+::	ombre-xmrig.exe -o <node address>:<node port> -u <wallet address> --daemon
 ::
 :: Fields:
-::	node address		The host name of your monerod node or its IP address. It can also be a public node with RPC enabled, for example node.xmr.to
-::	node port 		The RPC port of your monerod node to connect to, usually 18081.
-::	wallet address		Check your Monero CLI or GUI wallet to see your wallet's address.
+::	node address		The host name or IP address of your own ombred node.
+::	node port 		The RPC port of your ombred node: 19744 on mainnet, 29744 on testnet, 39744 on stagenet.
+::	wallet address		Your Ombre address, from ombre-wallet-cli or ombre-wallet-rpc.
 ::
-:: Mining solo is the best way to help Monero network be more decentralized!
-:: But you will only get a payout when you find a block which can take more than a year for a single low-end PC.
+:: The coin (ombre) and the algorithm (rx/ombre) are the defaults and the only ones this miner knows.
 
 cd /d "%~dp0"
-xmrig.exe -o YOUR_NODE_IP:18081 -a rx/0 -u 48edfHu7V9Z84YzzMa6fUueoELZ9ZRXq9VetWzYGzKt52XU5xvqgzYnDK9URnRoJMk1j8nLwEVsaSWJ4fhdUyZijBGUicoD --daemon
+ombre-xmrig.exe -o YOUR_NODE_IP:19744 -u YOUR_OMBRE_ADDRESS --daemon
 pause
